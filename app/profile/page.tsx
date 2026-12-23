@@ -5,7 +5,7 @@ import {supabase} from '@/lib/supabase';
 import QuickCenter from '@/components/QuickCenter';
 import DefaultAvatar from '@/components/DefaultAvatar';
 import PhotoEditor from '@/components/PhotoEditor';
-import {ArrowLeft,Plus,Trash2,ExternalLink,ImagePlus,Link as LinkIcon,Users,Grid3X3,Play,Bookmark,Camera,Instagram,Youtube,Music2,Check,Pause,SkipBack,SkipForward,Upload} from 'lucide-react';
+import {ArrowLeft,Plus,Trash2,ExternalLink,ImagePlus,X,Link as LinkIcon,Users,Grid3X3,Play,Bookmark,Camera,Instagram,Youtube,Music2,Check,Pause,SkipBack,SkipForward,Upload} from 'lucide-react';
 const db=supabase();
 type Section={id:string;title:string;description:string;accent_color:string;sort_order:number};
 type LinkItem={id:string;title:string;url:string;section_id:string|null};
