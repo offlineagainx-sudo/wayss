@@ -1610,3 +1610,11 @@ html[data-theme="light"] .primary{color:#fff!important}
 
 .profile-content .profile-spotify-embed{grid-column:1/-1;width:100%!important;max-width:440px!important;height:80px!important;border:0!important;border-radius:12px!important;background:transparent!important}
 @media(max-width:700px){.profile-content .profile-spotify-embed{max-width:100%!important;height:80px!important}}
+
+
+.profile-content .profile-audio-wave{height:38px;display:flex;align-items:center;gap:3px;overflow:hidden;max-width:100%;margin-top:5px}
+.profile-content .profile-audio-wave i{display:block;width:3px;min-width:2px;height:7px;border-radius:8px;background:linear-gradient(180deg,#f32950,#eaa09a);opacity:.7;transform-origin:center;transform:scaleY(.5)}
+.profile-content .profile-audio-wave.is-playing i{animation:wayss-wave 720ms ease-in-out infinite alternate;animation-delay:calc(var(--bar)*-31ms);opacity:1}
+@keyframes wayss-wave{0%{transform:scaleY(.28)}50%{transform:scaleY(1)}100%{transform:scaleY(.48)}}
+.profile-content .profile-music-hint{display:block;max-width:560px;color:#68766c;font-size:11px;line-height:1.45;margin-top:5px}
+@media(prefers-reduced-motion:reduce){.profile-content .profile-audio-wave.is-playing i{animation:none;transform:scaleY(.75)}}
