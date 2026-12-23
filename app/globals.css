@@ -1618,3 +1618,31 @@ html[data-theme="light"] .primary{color:#fff!important}
 @keyframes wayss-wave{0%{transform:scaleY(.28)}50%{transform:scaleY(1)}100%{transform:scaleY(.48)}}
 .profile-content .profile-music-hint{display:block;max-width:560px;color:#68766c;font-size:11px;line-height:1.45;margin-top:5px}
 @media(prefers-reduced-motion:reduce){.profile-content .profile-audio-wave.is-playing i{animation:none;transform:scaleY(.75)}}
+
+
+/* WAYSS profile turntable player */
+.profile-content .profile-turntable{position:relative;max-width:1000px;min-height:138px;margin:22px auto 30px;padding:17px 24px;display:grid;grid-template-columns:104px minmax(0,1fr) auto;align-items:center;gap:22px;border:1px solid #ffffffd6;border-radius:72px;background:linear-gradient(112deg,#fff8f0e8 0%,#f4e9dfd9 54%,#e5ddd4e8 100%);box-shadow:0 14px 38px #14392b1a,inset 0 1px 0 #fff;backdrop-filter:blur(20px);color:#163b2d;overflow:visible}
+.profile-content .profile-vinyl-disc{position:relative;width:100px;height:100px;border-radius:50%;display:grid;place-items:center;background:repeating-radial-gradient(circle,#25252a 0 2px,#38383e 3px 4px,#1c1c20 5px 7px);border:3px solid #f7f0e9;box-shadow:0 4px 12px #1b1b1b42,inset 0 0 0 1px #ffffff55;flex:none}
+.profile-content .profile-vinyl-disc:before{content:"";position:absolute;inset:8px;border:1px solid #ffffff24;border-radius:50%}
+.profile-content .profile-vinyl-label{position:relative;width:39px;height:39px;border-radius:50%;display:grid;place-items:center;background-color:#e75d70;background-size:cover;background-position:center;border:2px solid #e7d9d2;box-shadow:0 0 0 2px #17171b}
+.profile-content .profile-vinyl-label span{display:grid;place-items:center;color:#fff;text-shadow:0 1px 3px #000}
+.profile-content .profile-vinyl-hole{position:absolute;width:5px;height:5px;border-radius:50%;background:#eee8e2;box-shadow:0 0 0 1px #29292e}
+.profile-content .profile-vinyl-disc.is-spinning{animation:wayss-vinyl-spin 3.4s linear infinite}
+@keyframes wayss-vinyl-spin{to{transform:rotate(360deg)}}
+.profile-content .profile-turntable-info{min-width:0;display:grid;gap:6px}
+.profile-content .profile-turntable-info>b{font-size:17px;line-height:1.25;color:#153c2d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.profile-content .profile-turntable-info>small{font-size:11px;color:#68766c}
+.profile-content .profile-audio-wave{height:28px;display:flex;align-items:center;gap:3px;overflow:hidden;max-width:420px;margin:0}
+.profile-content .profile-audio-wave i{display:block;width:3px;min-width:2px;height:7px;border-radius:8px;background:linear-gradient(180deg,#f32950,#eaa09a);opacity:.68;transform-origin:center;transform:scaleY(.5)}
+.profile-content .profile-audio-wave.is-playing i{animation:wayss-wave 720ms ease-in-out infinite alternate;animation-delay:calc(var(--bar)*-31ms);opacity:1}
+@keyframes wayss-wave{0%{transform:scaleY(.28)}50%{transform:scaleY(1)}100%{transform:scaleY(.48)}}
+.profile-content .profile-turntable-source{display:flex;align-items:center;gap:6px}
+.profile-content .profile-turntable-source a{color:#174b38;text-decoration:underline;text-underline-offset:2px;font-weight:700}
+.profile-content .profile-spotify-mark{font-size:13px;color:#1b8b55}
+.profile-content .profile-turntable-controls{display:flex;align-items:center;justify-content:center;gap:9px}
+.profile-content .profile-turntable-play{width:54px;height:54px;border:0;border-radius:50%;display:grid;place-items:center;background:#b83e50;color:#fff;box-shadow:0 4px 12px #a63e503f,inset 0 1px 0 #ffffff66}
+.profile-content .profile-turntable-play:disabled{opacity:.45;cursor:wait}
+.profile-content .profile-spotify-engine{position:absolute;left:-10000px;top:auto;width:320px;height:80px;overflow:hidden;opacity:.01;pointer-events:none}
+.profile-content .profile-turntable .profile-music-upload{border:1px solid #c7c9bc;border-radius:20px;padding:9px 12px;background:#fffaf2;color:#16412f;font-size:11px}
+@media(max-width:700px){.profile-content .profile-turntable{grid-template-columns:70px minmax(0,1fr) 46px;gap:11px;min-height:106px;padding:13px 12px;border-radius:28px;margin:18px auto 24px}.profile-content .profile-vinyl-disc{width:68px;height:68px;border-width:2px}.profile-content .profile-vinyl-label{width:29px;height:29px}.profile-content .profile-turntable-info>b{font-size:13px}.profile-content .profile-turntable-info>small{font-size:9px}.profile-content .profile-audio-wave{height:22px;gap:2px}.profile-content .profile-audio-wave i{width:2px;min-width:2px}.profile-content .profile-turntable-play{width:43px;height:43px}.profile-content .profile-turntable-controls{gap:4px}.profile-content .profile-turntable .profile-music-upload{grid-column:1/-1;padding:7px 9px}}
+@media(prefers-reduced-motion:reduce){.profile-content .profile-vinyl-disc.is-spinning,.profile-content .profile-audio-wave.is-playing i{animation:none}.profile-content .profile-audio-wave.is-playing i{transform:scaleY(.75)}}
