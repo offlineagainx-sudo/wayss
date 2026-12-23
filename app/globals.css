@@ -1606,3 +1606,7 @@ html[data-theme="light"] .primary{color:#fff!important}
  .profile-content .profile-link-add{display:grid!important;grid-template-columns:1fr!important}
  .profile-content .profile-link-add input,.profile-content .profile-link-add button{width:100%!important}
 }
+
+
+.profile-content .profile-spotify-embed{grid-column:1/-1;width:100%!important;max-width:440px!important;height:80px!important;border:0!important;border-radius:12px!important;background:transparent!important}
+@media(max-width:700px){.profile-content .profile-spotify-embed{max-width:100%!important;height:80px!important}}
