@@ -1979,3 +1979,139 @@ html body main.feature-shell:has(> section.profile-content) .profile-audio-wave 
  html body main.feature-shell:has(> section.profile-content) .profile-identity{margin:-145px auto 0!important;padding:0 42px!important}
  html body main.feature-shell:has(> section.profile-content) .profile-avatar{width:136px!important;height:136px!important}
 }
+
+
+/* WAYSS profile page — explicit scoped layout and theme */
+.wayss-profile-page{
+  display:block!important;
+  width:100%!important;
+  min-height:100dvh!important;
+  padding:0 0 112px!important;
+  margin:0!important;
+  background:#08080C!important;
+  color:#F4F1F7!important;
+  overflow-x:clip!important;
+  color-scheme:dark;
+}
+.wayss-profile-page>.profile-app-header{
+  width:100%!important;min-height:68px!important;height:68px!important;
+  padding:0 clamp(18px,4vw,56px)!important;
+  background:#08080C!important;color:#F4F1F7!important;
+  border-bottom:1px solid #ffffff1c!important;
+}
+.wayss-profile-page>.profile-app-header .profile-brand-mark>b,
+.wayss-profile-page>.profile-app-header .icon-btn{color:#F4F1F7!important}
+.wayss-profile-content{
+  display:block!important;
+  width:min(1080px,calc(100% - 64px))!important;
+  max-width:1080px!important;
+  min-width:0!important;
+  margin:26px auto 64px!important;
+  padding:0 0 36px!important;
+  color:#F4F1F7!important;
+}
+.wayss-profile-content .profile-cover{
+  width:100%!important;height:clamp(280px,32vw,390px)!important;
+  max-height:390px!important;min-height:240px!important;
+  border-radius:26px!important;border:1px solid #ffffff24!important;
+  background-color:#111116!important;background-position:center 42%!important;
+  background-size:cover!important;overflow:hidden!important;
+}
+.wayss-profile-content .profile-identity{
+  position:relative!important;z-index:2!important;
+  width:100%!important;max-width:100%!important;
+  margin:-168px auto 0!important;padding:0 44px!important;
+  display:flex!important;align-items:flex-end!important;gap:24px!important;
+}
+.wayss-profile-content .profile-avatar{
+  flex:0 0 auto!important;width:clamp(132px,15vw,184px)!important;
+  height:clamp(132px,15vw,184px)!important;
+  border:6px solid #08080C!important;background:#111116!important;
+}
+.wayss-profile-content .profile-avatar img,
+.wayss-profile-content .profile-avatar .avatar{width:100%!important;height:100%!important;object-fit:cover!important}
+.wayss-profile-content .profile-heading{min-width:0!important;padding-bottom:12px!important}
+.wayss-profile-content .profile-heading h1{
+  color:#F4F1F7!important;font-size:clamp(32px,4.2vw,54px)!important;
+  line-height:1.08!important;overflow-wrap:anywhere!important;
+}
+.wayss-profile-content .profile-heading>p{color:#FF6B91!important;font-size:14px!important}
+.wayss-profile-content .profile-heading small{color:#A7A2AE!important;font-size:13px!important}
+.wayss-profile-content .profile-stats{
+  display:flex!important;justify-content:center!important;
+  width:min(620px,100%)!important;margin:24px auto!important;
+  color:#A7A2AE!important;
+}
+.wayss-profile-content .profile-stats button{color:#A7A2AE!important;font-size:14px!important}
+.wayss-profile-content .profile-stats b{display:block!important;color:#F4F1F7!important;font-size:25px!important;line-height:1.25!important}
+.wayss-profile-content .profile-bio,
+.wayss-profile-content .profile-editor,
+.wayss-profile-content .follow-requests,
+.wayss-profile-content .custom-section,
+.wayss-profile-content .profile-link-editor,
+.wayss-profile-content .profile-turntable{
+  background:#17151D!important;color:#F4F1F7!important;
+  border:1px solid #ffffff20!important;border-radius:20px!important;
+  box-shadow:0 12px 34px #0005!important;
+}
+.wayss-profile-content .profile-bio p,
+.wayss-profile-content .profile-editor p,
+.wayss-profile-content .follow-requests p{color:#A7A2AE!important}
+.wayss-profile-content .profile-main-actions{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:12px!important;margin:22px auto 28px!important}
+.wayss-profile-content .profile-main-actions button{min-height:44px!important}
+.wayss-profile-content .profile-main-actions .secondary-action,
+.wayss-profile-content .profile-media-tile,
+.wayss-profile-content .profile-text-post{
+  background:#111116!important;color:#F4F1F7!important;border:1px solid #ffffff22!important;
+}
+.wayss-profile-content .profile-turntable{
+  width:100%!important;min-height:128px!important;
+  grid-template-columns:104px minmax(0,1fr) auto!important;
+  gap:20px!important;padding:18px 22px!important;
+}
+.wayss-profile-content .profile-turntable-info>b,
+.wayss-profile-content .profile-media-heading h2,
+.wayss-profile-content .profile-editor h3,
+.wayss-profile-content .follow-requests h3{color:#F4F1F7!important}
+.wayss-profile-content .profile-turntable-info>small,
+.wayss-profile-content .profile-audio-time{color:#A7A2AE!important}
+.wayss-profile-content .profile-audio-wave i{background:linear-gradient(180deg,#FF285D,#D92765)!important}
+.wayss-profile-content .profile-turntable-play,
+.wayss-profile-content .profile-add-media{background:#FF285D!important;color:#fff!important;border-color:#FF285D!important}
+.wayss-profile-content .profile-social-dock{background:#17151D!important;border:1px solid #ffffff24!important}
+.wayss-profile-content .profile-social-dock a,
+.wayss-profile-content .profile-social-dock button{color:#F4F1F7!important}
+.wayss-profile-content .profile-media-heading{margin-top:36px!important}
+.wayss-profile-content .profile-media-heading h2{font-size:26px!important}
+.wayss-profile-content .profile-media-tabs{grid-template-columns:repeat(4,minmax(0,1fr))!important;border-color:#ffffff24!important}
+.wayss-profile-content .profile-media-tabs button{color:#A7A2AE!important;min-height:52px!important}
+.wayss-profile-content .profile-media-tabs button.active{color:#F4F1F7!important;border-bottom-color:#FF285D!important}
+.wayss-profile-content .profile-media-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}
+.wayss-profile-content .profile-media-tile{aspect-ratio:1!important;min-width:0!important;overflow:hidden!important;border-radius:16px!important}
+.wayss-profile-content .profile-media-tile img,
+.wayss-profile-content .profile-media-tile video{width:100%!important;height:100%!important;object-fit:cover!important}
+.wayss-profile-content .profile-media-empty{color:#A7A2AE!important}
+@media(max-width:700px){
+ .wayss-profile-page>.profile-app-header{height:56px!important;min-height:56px!important}
+ .wayss-profile-content{width:calc(100% - 24px)!important;margin:12px auto 42px!important}
+ .wayss-profile-content .profile-cover{height:230px!important;min-height:200px!important;border-radius:18px!important}
+ .wayss-profile-content .profile-identity{margin:-108px auto 0!important;padding:0 18px!important;gap:12px!important;align-items:flex-end!important}
+ .wayss-profile-content .profile-avatar{width:112px!important;height:112px!important;border-width:4px!important}
+ .wayss-profile-content .profile-heading{padding-bottom:4px!important}
+ .wayss-profile-content .profile-heading h1{font-size:clamp(25px,7vw,36px)!important}
+ .wayss-profile-content .profile-heading>p{font-size:11px!important}
+ .wayss-profile-content .profile-heading small{font-size:11px!important}
+ .wayss-profile-content .profile-stats{margin:18px auto!important}
+ .wayss-profile-content .profile-stats b{font-size:21px!important}
+ .wayss-profile-content .profile-turntable{grid-template-columns:58px minmax(0,1fr) auto!important;gap:10px!important;padding:12px!important}
+ .wayss-profile-content .profile-music-art{width:58px!important;height:58px!important}
+ .wayss-profile-content .profile-turntable-controls{gap:6px!important}
+ .wayss-profile-content .profile-main-actions{gap:8px!important}
+ .wayss-profile-content .profile-main-actions button{flex:1 1 calc(50% - 8px)!important;font-size:12px!important}
+ .wayss-profile-content .profile-media-grid{gap:5px!important}
+ .wayss-profile-content .profile-media-tile{border-radius:9px!important}
+ .wayss-profile-content .profile-media-tabs button{font-size:11px!important;gap:4px!important}
+}
+@media(min-width:701px) and (max-width:1050px){
+ .wayss-profile-content{width:calc(100% - 40px)!important}
+}
