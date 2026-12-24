@@ -1647,3 +1647,76 @@ html[data-theme="light"] .primary{color:#fff!important}
 .profile-content .profile-turntable .profile-music-upload{border:1px solid #c7c9bc;border-radius:20px;padding:9px 12px;background:#fffaf2;color:#16412f;font-size:11px}
 @media(max-width:700px){.profile-content .profile-turntable{grid-template-columns:70px minmax(0,1fr) 46px;gap:11px;min-height:106px;padding:13px 12px;border-radius:28px;margin:18px auto 24px}.profile-content .profile-vinyl-disc{width:68px;height:68px;border-width:2px}.profile-content .profile-vinyl-label{width:29px;height:29px}.profile-content .profile-turntable-info>b{font-size:13px}.profile-content .profile-turntable-info>small{font-size:9px}.profile-content .profile-audio-wave{height:22px;gap:2px}.profile-content .profile-audio-wave i{width:2px;min-width:2px}.profile-content .profile-turntable-play{width:43px;height:43px}.profile-content .profile-turntable-controls{gap:4px}.profile-content .profile-turntable .profile-music-upload{grid-column:1/-1;padding:7px 9px}}
 @media(prefers-reduced-motion:reduce){.profile-content .profile-vinyl-disc.is-spinning,.profile-content .profile-audio-wave.is-playing i{animation:none}.profile-content .profile-audio-wave.is-playing i{transform:scaleY(.75)}}
+
+
+/* WAYSS shared appearance: keep the profile on the same app-wide theme tokens */
+.feature-shell:has(.profile-content){background:var(--bg)!important;color:var(--text)!important}
+.feature-shell:has(.profile-content) .feature-top{background:color-mix(in srgb,var(--bg) 92%,transparent)!important;border-color:var(--line)!important;color:var(--text)!important}
+.feature-shell:has(.profile-content) .feature-top b{color:var(--text)!important}
+.feature-shell:has(.profile-content) .feature-top .icon-btn{background:var(--surface-2)!important;border-color:var(--line)!important;color:var(--text)!important}
+.profile-content{color:var(--text)!important}
+.profile-content .profile-cover{background-color:var(--surface-2)!important;background-image:linear-gradient(135deg,color-mix(in srgb,var(--pink) 22%,var(--surface-2)),var(--surface-2) 58%,color-mix(in srgb,#10263B 55%,var(--surface-2)))!important;border:1px solid var(--line)!important;box-shadow:0 20px 50px #0002!important}
+.profile-content .profile-cover:before{border-color:color-mix(in srgb,var(--pink) 42%,transparent)!important;box-shadow:0 12px 28px #0002!important;background:transparent!important}
+.profile-content .profile-cover:after{border-color:color-mix(in srgb,#55AAFF 35%,transparent)!important;box-shadow:0 12px 28px #0002!important;background:transparent!important}
+.profile-content .profile-cover-edit{background:var(--surface-2)!important;border:1px solid var(--line)!important;color:var(--text)!important}
+.profile-content .profile-social-dock{background:color-mix(in srgb,var(--surface-2) 92%,transparent)!important;border-color:var(--line)!important;box-shadow:0 15px 35px #0003!important}
+.profile-content .profile-social-dock a,.profile-content .profile-social-dock button{color:var(--text)!important}
+.profile-content .profile-avatar{border-color:var(--bg)!important;background:var(--surface-2)!important;box-shadow:0 10px 28px #0003!important}
+.profile-content .profile-heading h1,.profile-content .profile-section-head h2,.profile-content .profile-media-heading h2{color:var(--text)!important}
+.profile-content .profile-heading p,.profile-content .profile-heading small,.profile-content .profile-stats,.profile-content .profile-stats span,.profile-content .profile-stats button{color:var(--muted)!important}
+.profile-content .profile-stats{border-color:var(--line)!important}
+.profile-content .profile-stats b{color:var(--text)!important}
+.profile-content .profile-bio,.profile-content .profile-editor,.profile-content .custom-section,.profile-content .follow-requests,.profile-content .profile-link-editor{background:var(--panel)!important;border:1px solid var(--line)!important;color:var(--text)!important;box-shadow:0 8px 24px #0002!important}
+.profile-content .profile-bio p,.profile-content .profile-editor p,.profile-content .custom-section p,.profile-content .profile-editor .muted{color:var(--muted)!important}
+.profile-content .profile-editor h3,.profile-content .custom-section h3,.profile-content .profile-link-editor h3{color:var(--text)!important}
+.profile-content .profile-content .primary,.profile-content .primary,.profile-content .profile-add-media{background:var(--pink)!important;border-color:var(--pink)!important;color:#fff!important}
+.profile-content .secondary-action{background:var(--surface-2)!important;border:1px solid var(--line)!important;color:var(--text)!important}
+.profile-content .profile-media-tabs{border-color:var(--line)!important}
+.profile-content .profile-media-tabs button{color:var(--muted)!important}
+.profile-content .profile-media-tabs button.active{color:var(--text)!important;border-bottom-color:var(--pink)!important}
+.profile-content .profile-media-tile{background:var(--surface-2)!important;box-shadow:none!important}
+.profile-content .profile-text-post{background:var(--surface-2)!important;color:var(--text)!important}
+.profile-content .profile-media-empty{color:var(--muted)!important}
+.profile-content .paper-link{color:var(--text)!important}
+.profile-content .profile-editor input,.profile-content .profile-editor textarea{background:var(--surface-2)!important;border-color:var(--line)!important;color:var(--text)!important}
+.profile-content .profile-connection-row{color:var(--text)!important}
+.profile-content .notice{background:var(--surface-2)!important;color:var(--text)!important;border-color:var(--line)!important}
+
+/* Spotify-inspired in-app profile player */
+.profile-content .profile-turntable{grid-template-columns:88px minmax(0,1fr) auto!important;gap:18px!important;min-height:128px!important;padding:17px 20px!important;border:1px solid var(--line)!important;border-radius:24px!important;background:linear-gradient(115deg,var(--panel),var(--surface-2))!important;box-shadow:0 16px 42px #0003,inset 0 1px 0 #ffffff0b!important;color:var(--text)!important;overflow:hidden!important}
+.profile-content .profile-music-art{width:88px;height:88px;border-radius:15px;display:grid;place-items:center;position:relative;overflow:hidden;flex:none;background:linear-gradient(145deg,color-mix(in srgb,var(--pink) 58%,#10263B),#101116 70%);background-size:cover;background-position:center;box-shadow:0 8px 22px #0005}
+.profile-content .profile-music-art:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,#0001,#0008)}
+.profile-content .profile-music-art>span{position:relative;z-index:1;color:#fff;filter:drop-shadow(0 2px 5px #0008)}
+.profile-content .profile-music-art>i{position:absolute;z-index:2;right:8px;bottom:8px;display:flex;align-items:center;gap:2px;height:17px}
+.profile-content .profile-music-art>i>i{display:block;width:3px;height:5px;border-radius:4px;background:#fff;opacity:.8}
+.profile-content .profile-music-art>i.is-playing>i{animation:wayss-art-eq .55s ease-in-out infinite alternate}
+.profile-content .profile-music-art>i.is-playing>i:nth-child(2){animation-delay:-.2s}
+.profile-content .profile-music-art>i.is-playing>i:nth-child(3){animation-delay:-.38s}
+.profile-content .profile-music-art>i.is-playing>i:nth-child(4){animation-delay:-.12s}
+.profile-content .profile-music-art>i.is-playing>i:nth-child(5){animation-delay:-.3s}
+@keyframes wayss-art-eq{from{height:4px}to{height:16px}}
+.profile-content .profile-turntable-info>b{color:var(--text)!important;font-size:16px!important}
+.profile-content .profile-turntable-info>small,.profile-content .profile-audio-time{color:var(--muted)!important}
+.profile-content .profile-audio-wave{height:30px!important;max-width:100%!important;gap:3px!important}
+.profile-content .profile-audio-wave i{height:calc(5px + var(--level,.5)*19px)!important;background:linear-gradient(180deg,var(--pink),#55AAFF)!important;opacity:.65!important}
+.profile-content .profile-audio-wave.is-playing i{animation:wayss-wave 560ms ease-in-out infinite alternate!important;animation-delay:calc(var(--bar)*-23ms)!important;opacity:1!important}
+.profile-content .profile-audio-progress{width:100%;height:4px;display:block;accent-color:var(--pink);cursor:pointer;margin:0}
+.profile-content .profile-audio-progress:disabled{opacity:.3;cursor:default}
+.profile-content .profile-turntable-play{width:48px!important;height:48px!important;background:var(--pink)!important;color:#fff!important;box-shadow:0 6px 18px color-mix(in srgb,var(--pink) 30%,transparent)!important}
+.profile-content .profile-turntable .profile-music-upload{background:var(--surface-2)!important;border:1px solid var(--line)!important;color:var(--text)!important}
+.profile-content .profile-spotify-embed{display:block!important;width:100%!important;max-width:100%!important;height:152px!important;border:0!important;border-radius:12px!important;margin-top:8px!important;background:transparent!important}
+@media(max-width:700px){
+ .profile-content .profile-turntable{grid-template-columns:58px minmax(0,1fr) 42px!important;gap:10px!important;padding:12px!important;min-height:100px!important;border-radius:19px!important}
+ .profile-content .profile-music-art{width:58px;height:58px;border-radius:11px}
+ .profile-content .profile-turntable-info>b{font-size:13px!important}
+ .profile-content .profile-turntable-info>small{font-size:10px!important}
+ .profile-content .profile-audio-wave{height:22px!important;gap:2px!important}
+ .profile-content .profile-audio-wave i{width:2px!important;min-width:2px!important}
+ .profile-content .profile-turntable-play{width:40px!important;height:40px!important}
+ .profile-content .profile-turntable-controls{gap:5px!important;flex-wrap:wrap}
+ .profile-content .profile-turntable .profile-music-upload{font-size:10px!important;padding:7px 9px!important}
+ .profile-content .profile-spotify-embed{height:152px!important}
+ .profile-content .profile-media-heading{align-items:flex-start!important;flex-wrap:wrap}
+}
+html[data-theme="light"] .profile-content .profile-turntable{box-shadow:0 14px 35px #18223812,inset 0 1px 0 #ffffff!important}
+html[data-theme="light"] .profile-content .profile-music-art{box-shadow:0 8px 22px #18223820}
