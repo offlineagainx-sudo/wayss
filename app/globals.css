@@ -1882,3 +1882,100 @@ html[data-theme="light"] body .feature-shell:has(> .profile-content) .profile-tu
  html body .feature-shell:has(> .profile-content) .profile-main-actions button{min-height:42px!important;padding:0 12px!important;font-size:12px!important}
  html body .feature-shell:has(> .profile-content) .profile-turntable{grid-template-columns:58px minmax(0,1fr) 42px!important;gap:10px!important;padding:12px!important}
 }
+
+
+/* FINAL PROFILE THEME LOCK — isolated from legacy profile styles and global light-theme overrides */
+html body main.feature-shell:has(> section.profile-content){
+  --bg:#08080C!important;
+  --panel:#17151D!important;
+  --surface:#111116!important;
+  --surface-2:#111116!important;
+  --line:#ffffff20!important;
+  --text:#F4F1F7!important;
+  --muted:#A7A2AE!important;
+  --pink:#FF285D!important;
+  background:#08080C!important;
+  color:#F4F1F7!important;
+  min-height:100dvh!important;
+}
+html body main.feature-shell:has(> section.profile-content)>.profile-app-header{
+  background:#08080C!important;color:#F4F1F7!important;border-color:#ffffff18!important;
+}
+html body main.feature-shell:has(> section.profile-content)>.profile-app-header .profile-brand-mark>b,
+html body main.feature-shell:has(> section.profile-content)>.profile-app-header .icon-btn{color:#F4F1F7!important}
+html body main.feature-shell:has(> section.profile-content)>section.profile-content{
+  color:#F4F1F7!important;
+}
+html body main.feature-shell:has(> section.profile-content) .profile-cover{
+  background-color:#111116!important;
+  background-image:var(--profile-cover-image,linear-gradient(135deg,#321322,#111116 58%,#10263B))!important;
+  border:1px solid #ffffff20!important;
+}
+html body main.feature-shell:has(> section.profile-content) .profile-cover:before,
+html body main.feature-shell:has(> section.profile-content) .profile-cover:after{
+  border-color:#FF285D88!important;background:transparent!important;
+}
+html body main.feature-shell:has(> section.profile-content) .profile-avatar{
+  background:#111116!important;border-color:#08080C!important;
+}
+html body main.feature-shell:has(> section.profile-content) .profile-heading h1,
+html body main.feature-shell:has(> section.profile-content) .profile-stats b,
+html body main.feature-shell:has(> section.profile-content) .profile-media-heading h2,
+html body main.feature-shell:has(> section.profile-content) .profile-turntable-info>b,
+html body main.feature-shell:has(> section.profile-content) .profile-editor h3,
+html body main.feature-shell:has(> section.profile-content) .follow-requests h3{
+  color:#F4F1F7!important;
+}
+html body main.feature-shell:has(> section.profile-content) .profile-heading p,
+html body main.feature-shell:has(> section.profile-content) .profile-heading small,
+html body main.feature-shell:has(> section.profile-content) .profile-stats,
+html body main.feature-shell:has(> section.profile-content) .profile-stats button,
+html body main.feature-shell:has(> section.profile-content) .profile-bio p,
+html body main.feature-shell:has(> section.profile-content) .profile-editor p,
+html body main.feature-shell:has(> section.profile-content) .profile-turntable-info>small,
+html body main.feature-shell:has(> section.profile-content) .profile-audio-time,
+html body main.feature-shell:has(> section.profile-content) .profile-media-empty{
+  color:#A7A2AE!important;
+}
+html body main.feature-shell:has(> section.profile-content) .profile-bio,
+html body main.feature-shell:has(> section.profile-content) .profile-editor,
+html body main.feature-shell:has(> section.profile-content) .follow-requests,
+html body main.feature-shell:has(> section.profile-content) .custom-section,
+html body main.feature-shell:has(> section.profile-content) .profile-link-editor,
+html body main.feature-shell:has(> section.profile-content) .profile-turntable{
+  background:#17151D!important;color:#F4F1F7!important;
+  border:1px solid #ffffff20!important;box-shadow:0 12px 34px #0006!important;
+}
+html body main.feature-shell:has(> section.profile-content) .profile-bio p,
+html body main.feature-shell:has(> section.profile-content) .custom-section p{color:#A7A2AE!important}
+html body main.feature-shell:has(> section.profile-content) .profile-cover-edit,
+html body main.feature-shell:has(> section.profile-content) .profile-social-dock{
+  background:#17151D!important;color:#F4F1F7!important;border:1px solid #ffffff24!important;
+}
+html body main.feature-shell:has(> section.profile-content) .profile-social-dock a,
+html body main.feature-shell:has(> section.profile-content) .profile-social-dock button{color:#F4F1F7!important}
+html body main.feature-shell:has(> section.profile-content) .profile-main-actions .secondary-action,
+html body main.feature-shell:has(> section.profile-content) .profile-media-tile,
+html body main.feature-shell:has(> section.profile-content) .profile-text-post{
+  background:#111116!important;color:#F4F1F7!important;border-color:#ffffff20!important;
+}
+html body main.feature-shell:has(> section.profile-content) .profile-content .primary,
+html body main.feature-shell:has(> section.profile-content) .profile-add-media,
+html body main.feature-shell:has(> section.profile-content) .profile-turntable-play{
+  background:#FF285D!important;color:#fff!important;border-color:#FF285D!important;
+}
+html body main.feature-shell:has(> section.profile-content) .profile-media-tabs{border-color:#ffffff20!important}
+html body main.feature-shell:has(> section.profile-content) .profile-media-tabs button{color:#A7A2AE!important}
+html body main.feature-shell:has(> section.profile-content) .profile-media-tabs button.active{color:#F4F1F7!important;border-bottom-color:#FF285D!important}
+html body main.feature-shell:has(> section.profile-content) .profile-editor input,
+html body main.feature-shell:has(> section.profile-content) .profile-editor textarea{
+  background:#111116!important;color:#F4F1F7!important;border-color:#ffffff24!important;
+}
+html body main.feature-shell:has(> section.profile-content) .paper-link{color:#FF6B91!important}
+html body main.feature-shell:has(> section.profile-content) .profile-audio-wave i{background:linear-gradient(180deg,#FF285D,#D92765)!important}
+@media(max-width:700px){
+ html body main.feature-shell:has(> section.profile-content)>section.profile-content{width:calc(100% - 24px)!important;margin:12px auto 48px!important}
+ html body main.feature-shell:has(> section.profile-content) .profile-cover{height:260px!important;border-radius:20px!important}
+ html body main.feature-shell:has(> section.profile-content) .profile-identity{margin:-145px auto 0!important;padding:0 42px!important}
+ html body main.feature-shell:has(> section.profile-content) .profile-avatar{width:136px!important;height:136px!important}
+}
