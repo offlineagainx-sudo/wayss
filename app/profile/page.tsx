@@ -71,6 +71,7 @@ export default function ProfilePage() {
   const [music,setMusic] = useState<any>(null);
   const [musicUrl,setMusicUrl] = useState('');
   const [musicEmbed,setMusicEmbed] = useState('');
+  const [musicSourceUrl,setMusicSourceUrl] = useState('');
   const [playing,setPlaying] = useState(false);
   const [musicBusy,setMusicBusy] = useState(false);
   const [likedMusic,setLikedMusic] = useState(false);
@@ -104,7 +105,8 @@ export default function ProfilePage() {
       setMusic({id:track.id,title:raw||'Profile track',artist:p.data.display_name||p.data.username,artwork:p.data.avatar_url||'',path:track.url});
       setMusicUrl(isExternal&&resolved.kind==='audio'?resolved.url:(signed?.signedUrl||''));
       setMusicEmbed(isExternal&&resolved.kind==='embed'?resolved.url:'');
-    } else { setMusic(null); setMusicUrl(''); setMusicEmbed(''); }
+      setMusicSourceUrl(isExternal&&resolved.kind==='embed'?track.url:'');
+    } else { setMusic(null); setMusicUrl(''); setMusicEmbed(''); setMusicSourceUrl(''); }
     setPosts(postRows.data||[]);
     setSaved((savedRows.data||[]).map((x:any)=>x.posts).filter(Boolean));
     setCounts({posts:postCount.count||0,followers:followers.count||0,following:following.count||0});
@@ -191,7 +193,7 @@ export default function ProfilePage() {
     const saved=old?.id?await db.from('profile_links').update(payload).eq('id',old.id):await db.from('profile_links').insert(payload).select('id').single();
     if(saved.error){setMusicBusy(false);setNotice(saved.error.message);return;}
     setMusic({id:old?.id||saved.data?.id||'linked',title,artist:musicLinkForm.artist.trim()||profile.display_name||profile.username,artwork:profile.avatar_url||'',path:url});
-    setMusicUrl(resolved.kind==='audio'?resolved.url:'');setMusicEmbed(resolved.kind==='embed'?resolved.url:'');setPlaying(false);setMusicOpen(false);setMusicLinkForm({title:'',artist:'',url:''});setMusicBusy(false);setNotice('Profile music saved.');
+    setMusicUrl(resolved.kind==='audio'?resolved.url:'');setMusicEmbed(resolved.kind==='embed'?resolved.url:'');setMusicSourceUrl(resolved.kind==='embed'?url:'');setPlaying(false);setMusicOpen(false);setMusicLinkForm({title:'',artist:'',url:''});setMusicBusy(false);setNotice('Profile music saved.');
   }
 
   async function uploadMusic(file?:File){
@@ -212,7 +214,7 @@ export default function ProfilePage() {
     if(saved.error){setMusicBusy(false);setNotice(saved.error.message);return;}
     const {data:signed}=await db.storage.from('wayss-media').createSignedUrl(path,60*60*24*6);
     setMusic({id:old?.id||'new',title:file.name.replace(/\.[^.]+$/,''),artist:profile.display_name||profile.username,artwork:profile.avatar_url||'',path});
-    setMusicUrl(signed?.signedUrl||'');setMusicEmbed('');setPlaying(false);setMusicBusy(false);setUploadProgress(null);setNotice('Profile music updated.');
+    setMusicUrl(signed?.signedUrl||'');setMusicEmbed('');setMusicSourceUrl('');setPlaying(false);setMusicBusy(false);setUploadProgress(null);setNotice('Profile music updated.');
   }
 
   async function toggleMusic(){
@@ -297,10 +299,14 @@ export default function ProfilePage() {
           </div>
           <div className="profile-music-main">
             <div className="profile-music-meta"><b>{music?.title||'Add profile music'}</b><span>{music?.artist||'Choose a song or add a music link'}</span></div>
-            {musicEmbed?<iframe className="profile-music-embed" src={musicEmbed} title="Profile music player" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"/>:<><div className={'profile-wave '+(playing?'is-playing':'')} aria-label={playing?'Music playing':'Music paused'}>{Array.from({length:34},(_,i)=><i key={i} style={{'--bar':String(8+(i*17%25))} as React.CSSProperties}/>)}</div><div className="profile-music-progress"><span style={{width:progress+'%'}}/></div></>}
+            <div className={'profile-wave '+(playing?'is-playing':'')} aria-label={playing?'Music playing':'Music paused'}>{Array.from({length:34},(_,i)=><i key={i} style={{'--bar':String(8+(i*17%25))} as React.CSSProperties}/>)}</div><div className="profile-music-progress"><span style={{width:progress+'%'}}/></div>
+            {musicEmbed&&<p className="profile-music-provider-note">This is a {musicSourceUrl.includes('spotify.com')?'Spotify':'YouTube / SoundCloud'} link. The provider does not allow WAYSS to stream the full track through its own player from a pasted URL.</p>}
           </div>
           <div className="profile-music-controls">
-            {!musicEmbed&&<><button disabled aria-label="Previous track"><SkipBack size={18}/></button><button className="profile-music-play" onClick={()=>void toggleMusic()} aria-label={playing?'Pause':'Play'}>{playing?<Pause size={20}/>:<Play size={20} fill="currentColor"/>}</button><button disabled aria-label="Next track"><SkipForward size={18}/></button></>}
+            <button disabled={!musicUrl} aria-label="Previous track" title="Previous track"><SkipBack size={18}/></button>
+            <button className="profile-music-play" disabled={!musicUrl} onClick={()=>void toggleMusic()} aria-label={playing?'Pause':'Play'} title={musicUrl?(playing?'Pause':'Play'):'Upload audio or add a direct audio URL to play in WAYSS'}>{playing?<Pause size={20}/>:<Play size={20} fill="currentColor"/>}</button>
+            <button disabled={!musicUrl} aria-label="Next track" title="Next track"><SkipForward size={18}/></button>
+            {musicSourceUrl&&<a className="profile-music-provider-link" href={musicSourceUrl} target="_blank" rel="noreferrer" aria-label="Open original music link" title="Open original music link"><ExternalLink size={17}/></a>}
             <button onClick={()=>setMusicOpen(true)} aria-label="Music options" title="Music options"><MoreHorizontal size={18}/></button>
           </div>
           <input ref={musicInput} hidden type="file" accept="audio/*" onChange={e=>void uploadMusic(e.target.files?.[0])}/>
@@ -331,7 +337,7 @@ export default function ProfilePage() {
 
       {editOpen&&<div className="modal-backdrop" onClick={()=>setEditOpen(false)}><section className="modal-card profile-v2-modal" onClick={e=>e.stopPropagation()}><button className="modal-close" onClick={()=>setEditOpen(false)}><X/></button><p className="eyebrow">YOUR PROFILE</p><h2>Edit profile</h2><label>Display name<input value={form.display_name} maxLength={60} onChange={e=>setForm(v=>({...v,display_name:e.target.value}))}/></label><label>Username<input value={form.username} maxLength={24} onChange={e=>setForm(v=>({...v,username:e.target.value}))}/></label><label>Bio<textarea value={form.bio} maxLength={180} onChange={e=>setForm(v=>({...v,bio:e.target.value}))}/></label><label>Category / identity line<input value={form.identity_line} maxLength={80} onChange={e=>setForm(v=>({...v,identity_line:e.target.value}))}/></label><div className="profile-edit-links"><div className="profile-edit-links-head"><b>Social links</b><button type="button" onClick={()=>{setEditingLinkId(null);setLinkForm({title:'Instagram',url:''});setLinkOpen(true)}}><Plus size={14}/> Add link</button></div>{links.length===0?<small>No links added yet.</small>:links.map(link=><div className="profile-edit-link-row" key={link.id}><span>{link.title}<small>{link.url}</small></span><div><button type="button" onClick={()=>{setEditingLinkId(link.id);setLinkForm({title:link.title,url:link.url});setLinkOpen(true)}} aria-label={'Edit '+link.title}><Pencil size={15}/></button><button type="button" onClick={()=>void removeLink(link.id)} aria-label={'Remove '+link.title}><Trash2 size={15}/></button></div></div>)}</div><button className="primary" onClick={()=>void saveProfile()}><Check size={16}/> Save changes</button></section></div>}
 
-      {musicOpen&&<div className="modal-backdrop" onClick={()=>setMusicOpen(false)}><section className="modal-card profile-v2-modal" onClick={e=>e.stopPropagation()}><button className="modal-close" onClick={()=>setMusicOpen(false)}><X/></button><p className="eyebrow">PROFILE MUSIC</p><h2>Add or change music</h2><button className="secondary-action" type="button" onClick={()=>{setMusicOpen(false);musicInput.current?.click()}}><Upload size={16}/> Upload audio from device</button><label>Song title<input value={musicLinkForm.title} onChange={e=>setMusicLinkForm(v=>({...v,title:e.target.value}))} placeholder="Song title"/></label><label>Artist<input value={musicLinkForm.artist} onChange={e=>setMusicLinkForm(v=>({...v,artist:e.target.value}))} placeholder="Artist name"/></label><label>Song link or direct audio URL<input value={musicLinkForm.url} onChange={e=>setMusicLinkForm(v=>({...v,url:e.target.value}))} placeholder="Spotify, YouTube, SoundCloud or .mp3 URL"/></label><p className="muted">Supported links open in an embedded player inside WAYSS. Playback and full-track access depend on the music provider and its account/licensing rules. Direct MP3/M4A links play in the WAYSS player.</p><button className="primary" onClick={()=>void addMusicLink()}>Save music</button></section></div>}
+      {musicOpen&&<div className="modal-backdrop" onClick={()=>setMusicOpen(false)}><section className="modal-card profile-v2-modal" onClick={e=>e.stopPropagation()}><button className="modal-close" onClick={()=>setMusicOpen(false)}><X/></button><p className="eyebrow">PROFILE MUSIC</p><h2>Add or change music</h2><button className="secondary-action" type="button" onClick={()=>{setMusicOpen(false);musicInput.current?.click()}}><Upload size={16}/> Upload audio from device</button><label>Song title<input value={musicLinkForm.title} onChange={e=>setMusicLinkForm(v=>({...v,title:e.target.value}))} placeholder="Song title"/></label><label>Artist<input value={musicLinkForm.artist} onChange={e=>setMusicLinkForm(v=>({...v,artist:e.target.value}))} placeholder="Artist name"/></label><label>Song link or direct audio URL<input value={musicLinkForm.url} onChange={e=>setMusicLinkForm(v=>({...v,url:e.target.value}))} placeholder="Spotify, YouTube, SoundCloud or .mp3 URL"/></label><p className="muted">Spotify and YouTube links can be saved and opened at the provider. To play directly inside WAYSS with these controls, upload an audio file or use a direct MP3/M4A/audio-stream URL. Pasted Spotify/YouTube links cannot be converted into unrestricted full-track audio.</p><button className="primary" onClick={()=>void addMusicLink()}>Save music</button></section></div>}
 
       {linkOpen&&<div className="modal-backdrop" onClick={()=>setLinkOpen(false)}><section className="modal-card profile-v2-modal" onClick={e=>e.stopPropagation()}><button className="modal-close" onClick={()=>setLinkOpen(false)}><X/></button><p className="eyebrow">SOCIAL LINKS</p><h2>{editingLinkId?'Edit link':'Add a link'}</h2><label>Platform<select value={linkForm.title} onChange={e=>setLinkForm(v=>({...v,title:e.target.value}))}><option>Instagram</option><option>YouTube</option><option>Spotify</option><option>Website</option></select></label><label>URL<input value={linkForm.url} onChange={e=>setLinkForm(v=>({...v,url:e.target.value}))} placeholder="https://…"/></label><button className="primary" onClick={()=>void addLink()}>{editingLinkId?'Update link':'Save link'}</button></section></div>}
 
