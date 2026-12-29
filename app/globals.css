@@ -2222,3 +2222,64 @@ html body main.feature-shell:has(> section.profile-content) .profile-audio-wave 
 .profile-upload-track>span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#d92765,#ff285d);transition:width .12s linear}
 .profile-upload-status>small{font-size:10px;color:#a7a2ae}
 @media(max-width:650px){.profile-upload-status{right:12px;bottom:78px}.profile-edit-link-row>span>small{max-width:160px}}
+
+
+/* WAYSS profile: mobile-first sizing and embedded music player */
+.profile-music-embed{
+  display:block;width:100%;min-width:0;height:152px;border:0;border-radius:12px;
+  background:#111116;overflow:hidden;
+}
+@media(max-width:760px){
+  html body main.feature-shell.wayss-profile-v2{
+    display:block!important;width:100%!important;max-width:none!important;min-width:0!important;
+    min-height:100dvh!important;margin:0!important;padding:0 0 calc(104px + env(safe-area-inset-bottom))!important;
+    overflow-x:hidden!important;box-sizing:border-box!important;
+  }
+  .wayss-profile-v2 .profile-v2-top{
+    position:sticky!important;top:0!important;z-index:30!important;width:100%!important;
+    height:58px!important;min-height:58px!important;padding:0 14px!important;
+    background:#08090df2!important;backdrop-filter:blur(18px)!important;
+  }
+  .wayss-profile-v2 .profile-v2-wrap{
+    display:block!important;width:calc(100% - 28px)!important;max-width:none!important;
+    min-width:0!important;margin:16px auto 0!important;padding:0!important;
+  }
+  .wayss-profile-v2 .profile-v2-hero{
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important;
+    align-items:center!important;
+  }
+  .wayss-profile-v2 .profile-v2-avatar-stage{width:100%!important;height:146px!important;min-width:0!important}
+  .wayss-profile-v2 .profile-v2-avatar-ring{width:136px!important;height:136px!important}
+  .wayss-profile-v2 .profile-v2-intro{width:100%!important;min-width:0!important;padding:0 2px!important}
+  .wayss-profile-v2 .profile-v2-name-row{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important}
+  .wayss-profile-v2 .profile-v2-name-row h1{font-size:clamp(25px,7vw,32px)!important;overflow-wrap:anywhere!important}
+  .wayss-profile-v2 .profile-v2-bio{font-size:14px!important;margin:12px 0 6px!important}
+  .wayss-profile-v2 .profile-v2-category{font-size:12px!important}
+  .wayss-profile-v2 .profile-v2-stats{width:100%!important;max-width:none!important;margin:20px auto!important}
+  .wayss-profile-v2 .profile-v2-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;width:100%!important;gap:8px!important}
+  .wayss-profile-v2 .profile-v2-actions button{min-width:0!important;min-height:46px!important;padding:0 8px!important;white-space:nowrap!important}
+  .wayss-profile-v2 .profile-v2-socials{position:static!important;display:flex!important;flex-direction:row!important;justify-content:center!important;align-items:center!important;width:max-content!important;max-width:100%!important;margin:12px auto!important;padding:4px 8px!important}
+  .wayss-profile-v2 .profile-v2-music{
+    display:grid!important;grid-template-columns:62px minmax(0,1fr)!important;gap:10px!important;
+    width:100%!important;min-width:0!important;min-height:0!important;margin:16px 0!important;padding:11px!important;
+  }
+  .wayss-profile-v2 .profile-music-art{width:62px!important;height:62px!important}
+  .wayss-profile-v2 .profile-music-main{min-width:0!important;width:100%!important}
+  .wayss-profile-v2 .profile-music-meta b{font-size:13px!important;overflow-wrap:anywhere!important}
+  .wayss-profile-v2 .profile-music-meta span{font-size:10px!important}
+  .wayss-profile-v2 .profile-music-embed{height:152px!important;grid-column:1/-1!important;margin-top:4px!important}
+  .wayss-profile-v2 .profile-music-controls{grid-column:1/-1!important;display:flex!important;justify-content:center!important;gap:22px!important}
+  .wayss-profile-v2 .profile-v2-tabs{width:100%!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .wayss-profile-v2 .profile-v2-tabs button{min-width:0!important;font-size:11px!important;gap:5px!important}
+  .wayss-profile-v2 .profile-v2-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px!important;width:100%!important}
+  .wayss-profile-v2 .profile-v2-post{min-width:0!important;border-radius:6px!important}
+  .wayss-profile-v2 .profile-v2-modal{width:calc(100vw - 28px)!important;max-width:520px!important;max-height:calc(100dvh - 36px)!important;overflow-y:auto!important}
+  .wayss-profile-v2 .profile-upload-status{right:12px!important;left:12px!important;bottom:calc(78px + env(safe-area-inset-bottom))!important;width:auto!important}
+}
+@media(max-width:390px){
+  .wayss-profile-v2 .profile-v2-name-row{align-items:flex-start!important;flex-direction:column!important}
+  .wayss-profile-v2 .profile-creator-pill{align-self:flex-start!important}
+  .wayss-profile-v2 .profile-v2-actions button{font-size:11px!important}
+  .wayss-profile-v2 .profile-v2-music{grid-template-columns:54px minmax(0,1fr)!important}
+  .wayss-profile-v2 .profile-music-art{width:54px!important;height:54px!important}
+}
