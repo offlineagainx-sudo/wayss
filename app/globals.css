@@ -2203,3 +2203,22 @@ html body main.feature-shell:has(> section.profile-content) .profile-audio-wave 
  .profile-v2-grid{gap:5px}.profile-v2-post{border-radius:8px}.profile-post-overlay{gap:8px;padding:20px 6px 7px;font-size:9px}.profile-post-menu{width:26px;height:26px}
 }
 @media(max-width:390px){.profile-v2-name-row{flex-direction:column}.profile-creator-pill{align-self:flex-start}.profile-v2-actions button{font-size:11px}.profile-v2-stats b{font-size:19px}}
+
+
+/* Profile editing and upload feedback */
+.profile-edit-links{margin:18px 0;padding:15px;border:1px solid #34303a;border-radius:14px;background:#0c0d13}
+.profile-edit-links-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.profile-edit-links-head>b{font-size:13px}
+.profile-edit-links-head>button,.profile-edit-link-row>div>button{display:inline-flex;align-items:center;gap:5px;border:1px solid #39333e;border-radius:9px;background:#17151d;color:#f4f1f7;padding:7px 9px;font-size:11px}
+.profile-edit-links>small{color:#a7a2ae;font-size:11px}
+.profile-edit-link-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #ffffff12}
+.profile-edit-link-row>span{display:grid;gap:4px;min-width:0;font-size:12px}
+.profile-edit-link-row>span>small{max-width:270px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#a7a2ae;font-size:10px}
+.profile-edit-link-row>div{display:flex;gap:6px;flex:0 0 auto}
+.profile-upload-status{position:fixed;right:22px;bottom:22px;z-index:80;width:min(340px,calc(100vw - 32px));padding:15px 16px;border:1px solid #51404a;border-radius:16px;background:#111116f2;backdrop-filter:blur(18px);box-shadow:0 18px 55px #0009;color:#f4f1f7}
+.profile-upload-status>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px}
+.profile-upload-status strong{color:#ff285d;font-size:14px;font-variant-numeric:tabular-nums}
+.profile-upload-track{height:6px;margin:11px 0 8px;border-radius:10px;background:#302832;overflow:hidden}
+.profile-upload-track>span{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#d92765,#ff285d);transition:width .12s linear}
+.profile-upload-status>small{font-size:10px;color:#a7a2ae}
+@media(max-width:650px){.profile-upload-status{right:12px;bottom:78px}.profile-edit-link-row>span>small{max-width:160px}}
