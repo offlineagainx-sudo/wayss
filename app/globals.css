@@ -2171,6 +2171,9 @@ html body main.feature-shell:has(> section.profile-content) .profile-audio-wave 
 .profile-music-controls button{width:34px;height:34px;border:0;background:transparent;color:#e5e5ec;display:grid;place-items:center}
 .profile-music-controls button:disabled{opacity:.75}
 .profile-music-controls .profile-music-play{width:54px;height:54px;border-radius:50%;background:#f32950;color:white;box-shadow:0 5px 22px #f3295055}
+.profile-music-controls .profile-music-play:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
+.profile-music-provider-link{width:34px;height:34px;border:1px solid #38313d;border-radius:50%;display:grid;place-items:center;color:#ff6b91;background:#17131c;text-decoration:none}
+.profile-music-provider-note{margin:0;color:#a7a2ae;font-size:10px;line-height:1.45;max-width:560px}
 .profile-music-loading{position:absolute;bottom:6px;left:150px;font-size:10px;color:#ff8ba6}
 .profile-v2-tabs{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid #262832;margin-top:16px}
 .profile-v2-tabs button{height:58px;border:0;border-bottom:3px solid transparent;background:transparent;color:#9296a3;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600}
@@ -2225,10 +2228,6 @@ html body main.feature-shell:has(> section.profile-content) .profile-audio-wave 
 
 
 /* WAYSS profile: mobile-first sizing and embedded music player */
-.profile-music-embed{
-  display:block;width:100%;min-width:0;height:152px;border:0;border-radius:12px;
-  background:#111116;overflow:hidden;
-}
 @media(max-width:760px){
   html body main.feature-shell.wayss-profile-v2{
     display:block!important;width:100%!important;max-width:none!important;min-width:0!important;
@@ -2267,7 +2266,6 @@ html body main.feature-shell:has(> section.profile-content) .profile-audio-wave 
   .wayss-profile-v2 .profile-music-main{min-width:0!important;width:100%!important}
   .wayss-profile-v2 .profile-music-meta b{font-size:13px!important;overflow-wrap:anywhere!important}
   .wayss-profile-v2 .profile-music-meta span{font-size:10px!important}
-  .wayss-profile-v2 .profile-music-embed{height:152px!important;grid-column:1/-1!important;margin-top:4px!important}
   .wayss-profile-v2 .profile-music-controls{grid-column:1/-1!important;display:flex!important;justify-content:center!important;gap:22px!important}
   .wayss-profile-v2 .profile-v2-tabs{width:100%!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
   .wayss-profile-v2 .profile-v2-tabs button{min-width:0!important;font-size:11px!important;gap:5px!important}
