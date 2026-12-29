@@ -51,7 +51,6 @@ export default function ProfilePage() {
   const [progress,setProgress] = useState(0);
   const audioRef = useRef<HTMLAudioElement|null>(null);
   const avatarInput = useRef<HTMLInputElement|null>(null);
-  const coverInput = useRef<HTMLInputElement|null>(null);
   const musicInput = useRef<HTMLInputElement|null>(null);
 
   const load = useCallback(async (userId:string) => {
@@ -113,20 +112,19 @@ export default function ProfilePage() {
     window.dispatchEvent(new Event('wayss-profile-updated'));
   }
 
-  async function uploadImage(file?:File,kind:'avatar'|'cover'='avatar'){
+  async function uploadImage(file?:File){
     if(!file||!profile)return;
     if(!file.type.startsWith('image/')){setNotice('Choose an image file.');return;}
     if(file.size>8*1024*1024){setNotice('Choose an image under 8 MB.');return;}
     const ext=file.name.split('.').pop()?.toLowerCase()||'jpg';
-    const path=profile.id+'/'+kind+'-'+Date.now()+'.'+ext;
+    const path=profile.id+'/avatar-'+Date.now()+'.'+ext;
     const {error:uploadError}=await db.storage.from('wayss-media').upload(path,file,{upsert:true,contentType:file.type});
     if(uploadError){setNotice(uploadError.message);return;}
     const {data:signed,error:signedError}=await db.storage.from('wayss-media').createSignedUrl(path,60*60*24*365);
     if(signedError||!signed?.signedUrl){setNotice(signedError?.message||'Image could not be prepared.');return;}
-    const field=kind==='avatar'?'avatar_url':'cover_url';
-    const {data:updated,error}=await db.from('profiles').update({[field]:signed.signedUrl,updated_at:new Date().toISOString()}).eq('id',profile.id).select('*').single();
+    const {data:updated,error}=await db.from('profiles').update({avatar_url:signed.signedUrl,updated_at:new Date().toISOString()}).eq('id',profile.id).select('*').single();
     if(error){setNotice(error.message);return;}
-    setProfile(updated);setNotice(kind==='avatar'?'Profile photo updated.':'Cover photo updated.');
+    setProfile(updated);setNotice('Profile photo updated.');
   }
 
   async function addLink(){
@@ -204,8 +202,7 @@ export default function ProfilePage() {
 
       <section className="profile-v2-wrap">
         <div className="profile-v2-hero">
-          <div className="profile-v2-cover" style={profile.cover_url?{backgroundImage:'linear-gradient(180deg,#08090d12,#08090d66),url('+JSON.stringify(profile.cover_url)+')'}:undefined}>
-            <button className="profile-cover-change" onClick={()=>coverInput.current?.click()}><Camera size={13}/> Change cover</button>
+          <div className="profile-v2-avatar-stage">
             <div className="profile-v2-avatar-ring">
               <div className="profile-v2-avatar" onClick={()=>avatarInput.current?.click()}>
                 {profile.avatar_url?<img src={profile.avatar_url} alt="Profile"/>:<DefaultAvatar/>}
@@ -277,8 +274,7 @@ export default function ProfilePage() {
       </section>
 
       {notice&&<button className="profile-v2-toast" onClick={()=>setNotice('')}>{notice}<X size={14}/></button>}
-      <input ref={avatarInput} hidden type="file" accept="image/*" onChange={e=>void uploadImage(e.target.files?.[0],'avatar')}/>
-      <input ref={coverInput} hidden type="file" accept="image/*" onChange={e=>void uploadImage(e.target.files?.[0],'cover')}/>
+      <input ref={avatarInput} hidden type="file" accept="image/*" onChange={e=>void uploadImage(e.target.files?.[0])}/>
 
       {editOpen&&<div className="modal-backdrop" onClick={()=>setEditOpen(false)}><section className="modal-card profile-v2-modal" onClick={e=>e.stopPropagation()}><button className="modal-close" onClick={()=>setEditOpen(false)}><X/></button><p className="eyebrow">YOUR PROFILE</p><h2>Edit profile</h2><label>Display name<input value={form.display_name} maxLength={60} onChange={e=>setForm(v=>({...v,display_name:e.target.value}))}/></label><label>Username<input value={form.username} maxLength={24} onChange={e=>setForm(v=>({...v,username:e.target.value}))}/></label><label>Bio<textarea value={form.bio} maxLength={180} onChange={e=>setForm(v=>({...v,bio:e.target.value}))}/></label><label>Category / identity line<input value={form.identity_line} maxLength={80} onChange={e=>setForm(v=>({...v,identity_line:e.target.value}))}/></label><button className="primary" onClick={()=>void saveProfile()}><Check size={16}/> Save changes</button></section></div>}
 
