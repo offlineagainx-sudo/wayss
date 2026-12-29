@@ -121,9 +121,10 @@ export default function ProfilePage() {
     const path=profile.id+'/'+kind+'-'+Date.now()+'.'+ext;
     const {error:uploadError}=await db.storage.from('wayss-media').upload(path,file,{upsert:true,contentType:file.type});
     if(uploadError){setNotice(uploadError.message);return;}
-    const {data}=db.storage.from('wayss-media').getPublicUrl(path);
+    const {data:signed,error:signedError}=await db.storage.from('wayss-media').createSignedUrl(path,60*60*24*365);
+    if(signedError||!signed?.signedUrl){setNotice(signedError?.message||'Image could not be prepared.');return;}
     const field=kind==='avatar'?'avatar_url':'cover_url';
-    const {data:updated,error}=await db.from('profiles').update({[field]:data.publicUrl,updated_at:new Date().toISOString()}).eq('id',profile.id).select('*').single();
+    const {data:updated,error}=await db.from('profiles').update({[field]:signed.signedUrl,updated_at:new Date().toISOString()}).eq('id',profile.id).select('*').single();
     if(error){setNotice(error.message);return;}
     setProfile(updated);setNotice(kind==='avatar'?'Profile photo updated.':'Cover photo updated.');
   }
