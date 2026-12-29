@@ -2129,8 +2129,8 @@ html body main.feature-shell:has(> section.profile-content) .profile-audio-wave 
 .profile-v2-menu button:hover{background:#ffffff0b}
 .profile-v2-wrap{width:min(100% - 40px,1080px);margin:34px auto 0;position:relative}
 .profile-v2-hero{display:grid;grid-template-columns:260px minmax(0,1fr);align-items:center;gap:32px}
-.profile-v2-cover{height:250px;border-radius:26px;background:linear-gradient(135deg,#111827,#2b1020 55%,#10263b);background-position:center;background-size:cover;border:1px solid #34303a;display:grid;place-items:center;position:relative;box-shadow:0 20px 55px #0005}
-.profile-cover-change{position:absolute;right:12px;top:12px;border:1px solid #ffffff25;background:#08090dcc;color:#fff;border-radius:20px;padding:8px 11px;display:flex;align-items:center;gap:6px;font-size:10px}
+.profile-v2-avatar-stage{width:260px;height:220px;background:transparent;border:0;display:grid;place-items:center;position:relative;box-shadow:none}
+
 .profile-v2-avatar-ring{width:174px;height:174px;border-radius:50%;padding:5px;background:conic-gradient(from 25deg,#ff285d,#d92765,#10263b,#ff285d);position:relative;box-shadow:0 0 28px #f3295044}
 .profile-v2-avatar{width:100%;height:100%;border:5px solid #08090d;border-radius:50%;overflow:hidden;background:#17181f;position:relative;display:grid;place-items:center;cursor:pointer}
 .profile-v2-avatar>img{width:100%;height:100%;object-fit:cover}
@@ -2194,7 +2194,7 @@ html body main.feature-shell:has(> section.profile-content) .profile-audio-wave 
 @keyframes profileShimmer{to{background-position:-200% 0}}
 @media(max-width:760px){
  .profile-v2-top{height:60px;padding:0 14px}.profile-v2-brand{font-size:18px}.profile-v2-wrap{width:calc(100% - 24px);margin-top:18px}
- .profile-v2-hero{grid-template-columns:1fr;gap:16px}.profile-v2-cover{height:190px}.profile-v2-avatar-ring{width:142px;height:142px}
+ .profile-v2-hero{grid-template-columns:1fr;gap:16px}.profile-v2-avatar-stage{width:100%;height:150px}.profile-v2-avatar-ring{width:142px;height:142px}
  .profile-v2-intro{padding:0 4px}.profile-v2-name-row h1{font-size:30px}.profile-v2-name-row{align-items:flex-start}.profile-v2-socials{position:static;flex-direction:row;justify-content:center;width:max-content;max-width:100%;margin:15px auto 0;padding:5px 9px}
  .profile-v2-socials a,.profile-v2-socials button{width:40px;height:40px}.profile-v2-stats{margin:22px auto}.profile-v2-stats b{font-size:22px}
  .profile-v2-actions{gap:8px}.profile-v2-actions button{min-height:48px;font-size:12px}.profile-v2-music{grid-template-columns:72px minmax(0,1fr);gap:12px;padding:12px;border-radius:19px}
