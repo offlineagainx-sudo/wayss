@@ -76,7 +76,7 @@ export default function ProfilePage() {
     const track=allLinks.find((x:any)=>String(x.title||'').startsWith(MUSIC_PREFIX));
     if(track){
       const raw=String(track.title).slice(MUSIC_PREFIX.length);
-      const isExternal=/^https?:\\/\\//i.test(track.url);
+      const isExternal=track.url.startsWith('http://')||track.url.startsWith('https://');
       const {data:signed}=isExternal?{data:null}:await db.storage.from('wayss-media').createSignedUrl(track.url,60*60*24*6);
       setMusic({id:track.id,title:raw||'Profile track',artist:p.data.display_name||p.data.username,artwork:p.data.avatar_url||'',path:track.url});
       setMusicUrl(isExternal?track.url:(signed?.signedUrl||''));
@@ -140,7 +140,7 @@ export default function ProfilePage() {
     if(!profile)return;
     let url=linkForm.url.trim();
     if(!url)return;
-    if(!/^https?:\/\//i.test(url))url='https://'+url;
+    if(!url.startsWith('http://')&&!url.startsWith('https://'))url='https://'+url;
     try{const parsed=new URL(url);if(!['http:','https:'].includes(parsed.protocol))throw new Error();}catch{setNotice('Enter a valid website URL.');return;}
     const query=editingLinkId?db.from('profile_links').update({title:linkForm.title,url}).eq('id',editingLinkId).eq('user_id',profile.id):db.from('profile_links').insert({user_id:profile.id,title:linkForm.title,url,sort_order:links.length});
     const {data,error}=await query.select('*').single();
@@ -157,9 +157,9 @@ export default function ProfilePage() {
     if(!profile)return;
     const title=musicLinkForm.title.trim();let url=musicLinkForm.url.trim();
     if(!title||!url){setNotice('Add a song title and a playable audio URL.');return;}
-    if(!/^https?:\\/\\//i.test(url))url='https://'+url;
+    if(!url.startsWith('http://')&&!url.startsWith('https://'))url='https://'+url;
     try{const parsed=new URL(url);if(!['http:','https:'].includes(parsed.protocol))throw new Error();}catch{setNotice('Enter a valid audio URL.');return;}
-    const playable=/\\.(mp3|m4a|aac|wav|ogg|oga|opus)(?:[?#].*)?$/i.test(url)||/\\b(audio|stream|download)\\b/i.test(url);
+    const pathPart=new URL(url).pathname.toLowerCase();const playable=['.mp3','.m4a','.aac','.wav','.ogg','.oga','.opus'].some(ext=>pathPart.endsWith(ext));
     if(!playable){setNotice('This looks like a Spotify or webpage link, not a direct audio file. Use a direct MP3/M4A/audio stream URL; Spotify full-track playback is restricted by Spotify.');return;}
     setMusicBusy(true);
     const {data:old}=await db.from('profile_links').select('id').eq('user_id',profile.id).like('title',MUSIC_PREFIX+'%').maybeSingle();
