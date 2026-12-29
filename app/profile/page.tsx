@@ -16,6 +16,27 @@ import {
 const db = supabase();
 const MUSIC_PREFIX = '__wayss_profile_music__:';
 const formatCount = (n:number) => n >= 1000000 ? (n/1000000).toFixed(1)+'M' : n >= 1000 ? (n/1000).toFixed(1)+'K' : String(n);
+function resolveMusicLink(raw:string):{kind:'audio'|'embed'|'unsupported';url:string} {
+  let parsed:URL;
+  try { parsed=new URL(raw); } catch { return {kind:'unsupported',url:''}; }
+  if(!['http:','https:'].includes(parsed.protocol)) return {kind:'unsupported',url:''};
+  const path=parsed.pathname.toLowerCase();
+  if(/\.(mp3|m4a|aac|wav|ogg|oga|opus)$/i.test(path)) return {kind:'audio',url:parsed.toString()};
+  const host=parsed.hostname.replace(/^www\./,'').toLowerCase();
+  if(host==='open.spotify.com'){
+    const match=parsed.pathname.match(/^\/(track|episode|playlist|album)\/([a-zA-Z0-9]+)/);
+    if(match)return {kind:'embed',url:'https://open.spotify.com/embed/'+match[1]+'/'+match[2]+'?utm_source=generator'};
+  }
+  if(host==='youtu.be'||host.endsWith('youtube.com')){
+    const id=host==='youtu.be'?parsed.pathname.split('/').filter(Boolean)[0]:(parsed.searchParams.get('v')||parsed.pathname.match(/\/(?:shorts|embed)\/([^/?]+)/)?.[1]);
+    if(id)return {kind:'embed',url:'https://www.youtube-nocookie.com/embed/'+id+'?rel=0&playsinline=1'};
+  }
+  if(host==='soundcloud.com'||host.endsWith('.soundcloud.com')){
+    return {kind:'embed',url:'https://w.soundcloud.com/player/?url='+encodeURIComponent(parsed.toString())+'&auto_play=false&hide_related=true&show_comments=false&visual=true'};
+  }
+  return {kind:'unsupported',url:''};
+}
+
 const platformIcon = (title:string) => {
   const key = title.toLowerCase();
   if (key.includes('instagram')) return Instagram;
@@ -49,6 +70,7 @@ export default function ProfilePage() {
   const [editingLinkId,setEditingLinkId] = useState<string|null>(null);
   const [music,setMusic] = useState<any>(null);
   const [musicUrl,setMusicUrl] = useState('');
+  const [musicEmbed,setMusicEmbed] = useState('');
   const [playing,setPlaying] = useState(false);
   const [musicBusy,setMusicBusy] = useState(false);
   const [likedMusic,setLikedMusic] = useState(false);
@@ -77,10 +99,12 @@ export default function ProfilePage() {
     if(track){
       const raw=String(track.title).slice(MUSIC_PREFIX.length);
       const isExternal=track.url.startsWith('http://')||track.url.startsWith('https://');
+      const resolved=isExternal?resolveMusicLink(track.url):{kind:'audio' as const,url:''};
       const {data:signed}=isExternal?{data:null}:await db.storage.from('wayss-media').createSignedUrl(track.url,60*60*24*6);
       setMusic({id:track.id,title:raw||'Profile track',artist:p.data.display_name||p.data.username,artwork:p.data.avatar_url||'',path:track.url});
-      setMusicUrl(isExternal?track.url:(signed?.signedUrl||''));
-    } else { setMusic(null); setMusicUrl(''); }
+      setMusicUrl(isExternal&&resolved.kind==='audio'?resolved.url:(signed?.signedUrl||''));
+      setMusicEmbed(isExternal&&resolved.kind==='embed'?resolved.url:'');
+    } else { setMusic(null); setMusicUrl(''); setMusicEmbed(''); }
     setPosts(postRows.data||[]);
     setSaved((savedRows.data||[]).map((x:any)=>x.posts).filter(Boolean));
     setCounts({posts:postCount.count||0,followers:followers.count||0,following:following.count||0});
@@ -159,15 +183,15 @@ export default function ProfilePage() {
     if(!title||!url){setNotice('Add a song title and a playable audio URL.');return;}
     if(!url.startsWith('http://')&&!url.startsWith('https://'))url='https://'+url;
     try{const parsed=new URL(url);if(!['http:','https:'].includes(parsed.protocol))throw new Error();}catch{setNotice('Enter a valid audio URL.');return;}
-    const pathPart=new URL(url).pathname.toLowerCase();const playable=['.mp3','.m4a','.aac','.wav','.ogg','.oga','.opus'].some(ext=>pathPart.endsWith(ext));
-    if(!playable){setNotice('This looks like a Spotify or webpage link, not a direct audio file. Use a direct MP3/M4A/audio stream URL; Spotify full-track playback is restricted by Spotify.');return;}
+    const resolved=resolveMusicLink(url);
+    if(resolved.kind==='unsupported'){setNotice('Use a direct MP3/M4A/audio stream URL, or a supported Spotify, YouTube or SoundCloud track link.');return;}
     setMusicBusy(true);
     const {data:old}=await db.from('profile_links').select('id').eq('user_id',profile.id).like('title',MUSIC_PREFIX+'%').maybeSingle();
     const payload={user_id:profile.id,title:MUSIC_PREFIX+title,url,sort_order:9999};
     const saved=old?.id?await db.from('profile_links').update(payload).eq('id',old.id):await db.from('profile_links').insert(payload).select('id').single();
     if(saved.error){setMusicBusy(false);setNotice(saved.error.message);return;}
     setMusic({id:old?.id||saved.data?.id||'linked',title,artist:musicLinkForm.artist.trim()||profile.display_name||profile.username,artwork:profile.avatar_url||'',path:url});
-    setMusicUrl(url);setPlaying(false);setMusicOpen(false);setMusicLinkForm({title:'',artist:'',url:''});setMusicBusy(false);setNotice('Profile music link saved.');
+    setMusicUrl(resolved.kind==='audio'?resolved.url:'');setMusicEmbed(resolved.kind==='embed'?resolved.url:'');setPlaying(false);setMusicOpen(false);setMusicLinkForm({title:'',artist:'',url:''});setMusicBusy(false);setNotice('Profile music saved.');
   }
 
   async function uploadMusic(file?:File){
@@ -188,7 +212,7 @@ export default function ProfilePage() {
     if(saved.error){setMusicBusy(false);setNotice(saved.error.message);return;}
     const {data:signed}=await db.storage.from('wayss-media').createSignedUrl(path,60*60*24*6);
     setMusic({id:old?.id||'new',title:file.name.replace(/\.[^.]+$/,''),artist:profile.display_name||profile.username,artwork:profile.avatar_url||'',path});
-    setMusicUrl(signed?.signedUrl||'');setPlaying(false);setMusicBusy(false);setUploadProgress(null);setNotice('Profile music updated.');
+    setMusicUrl(signed?.signedUrl||'');setMusicEmbed('');setPlaying(false);setMusicBusy(false);setUploadProgress(null);setNotice('Profile music updated.');
   }
 
   async function toggleMusic(){
@@ -272,15 +296,12 @@ export default function ProfilePage() {
             {music?.artwork?<img src={music.artwork} alt="Track artwork"/>:<div className="profile-music-art-empty"><Music2 size={25}/></div>}
           </div>
           <div className="profile-music-main">
-            <div className="profile-music-meta"><b>{music?.title||'Add profile music'}</b><span>{music?.artist||'Choose an audio file for your profile'}</span></div>
-            <div className={'profile-wave '+(playing?'is-playing':'')} aria-label={playing?'Music playing':'Music paused'}>{Array.from({length:34},(_,i)=><i key={i} style={{'--bar':String(8+(i*17%25))} as React.CSSProperties}/>)}</div>
-            <div className="profile-music-progress"><span style={{width:progress+'%'}}/></div>
+            <div className="profile-music-meta"><b>{music?.title||'Add profile music'}</b><span>{music?.artist||'Choose a song or add a music link'}</span></div>
+            {musicEmbed?<iframe className="profile-music-embed" src={musicEmbed} title="Profile music player" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"/>:<><div className={'profile-wave '+(playing?'is-playing':'')} aria-label={playing?'Music playing':'Music paused'}>{Array.from({length:34},(_,i)=><i key={i} style={{'--bar':String(8+(i*17%25))} as React.CSSProperties}/>)}</div><div className="profile-music-progress"><span style={{width:progress+'%'}}/></div></>}
           </div>
           <div className="profile-music-controls">
-            <button disabled aria-label="Previous track"><SkipBack size={18}/></button>
-            <button className="profile-music-play" onClick={()=>void toggleMusic()} aria-label={playing?'Pause':'Play'}>{playing?<Pause size={20}/>:<Play size={20} fill="currentColor"/>}</button>
-            <button disabled aria-label="Next track"><SkipForward size={18}/></button>
-            <button onClick={()=>setMusicOpen(true)} aria-label="Music options" title="Add or change music"><MoreHorizontal size={18}/></button>
+            {!musicEmbed&&<><button disabled aria-label="Previous track"><SkipBack size={18}/></button><button className="profile-music-play" onClick={()=>void toggleMusic()} aria-label={playing?'Pause':'Play'}>{playing?<Pause size={20}/>:<Play size={20} fill="currentColor"/>}</button><button disabled aria-label="Next track"><SkipForward size={18}/></button></>}
+            <button onClick={()=>setMusicOpen(true)} aria-label="Music options" title="Music options"><MoreHorizontal size={18}/></button>
           </div>
           <input ref={musicInput} hidden type="file" accept="audio/*" onChange={e=>void uploadMusic(e.target.files?.[0])}/>
           {musicBusy&&<span className="profile-music-loading">Uploading…</span>}
@@ -310,7 +331,7 @@ export default function ProfilePage() {
 
       {editOpen&&<div className="modal-backdrop" onClick={()=>setEditOpen(false)}><section className="modal-card profile-v2-modal" onClick={e=>e.stopPropagation()}><button className="modal-close" onClick={()=>setEditOpen(false)}><X/></button><p className="eyebrow">YOUR PROFILE</p><h2>Edit profile</h2><label>Display name<input value={form.display_name} maxLength={60} onChange={e=>setForm(v=>({...v,display_name:e.target.value}))}/></label><label>Username<input value={form.username} maxLength={24} onChange={e=>setForm(v=>({...v,username:e.target.value}))}/></label><label>Bio<textarea value={form.bio} maxLength={180} onChange={e=>setForm(v=>({...v,bio:e.target.value}))}/></label><label>Category / identity line<input value={form.identity_line} maxLength={80} onChange={e=>setForm(v=>({...v,identity_line:e.target.value}))}/></label><div className="profile-edit-links"><div className="profile-edit-links-head"><b>Social links</b><button type="button" onClick={()=>{setEditingLinkId(null);setLinkForm({title:'Instagram',url:''});setLinkOpen(true)}}><Plus size={14}/> Add link</button></div>{links.length===0?<small>No links added yet.</small>:links.map(link=><div className="profile-edit-link-row" key={link.id}><span>{link.title}<small>{link.url}</small></span><div><button type="button" onClick={()=>{setEditingLinkId(link.id);setLinkForm({title:link.title,url:link.url});setLinkOpen(true)}} aria-label={'Edit '+link.title}><Pencil size={15}/></button><button type="button" onClick={()=>void removeLink(link.id)} aria-label={'Remove '+link.title}><Trash2 size={15}/></button></div></div>)}</div><button className="primary" onClick={()=>void saveProfile()}><Check size={16}/> Save changes</button></section></div>}
 
-      {musicOpen&&<div className="modal-backdrop" onClick={()=>setMusicOpen(false)}><section className="modal-card profile-v2-modal" onClick={e=>e.stopPropagation()}><button className="modal-close" onClick={()=>setMusicOpen(false)}><X/></button><p className="eyebrow">PROFILE MUSIC</p><h2>Add or change music</h2><button className="secondary-action" type="button" onClick={()=>{setMusicOpen(false);musicInput.current?.click()}}><Upload size={16}/> Upload audio from device</button><label>Song title<input value={musicLinkForm.title} onChange={e=>setMusicLinkForm(v=>({...v,title:e.target.value}))} placeholder="Song title"/></label><label>Artist<input value={musicLinkForm.artist} onChange={e=>setMusicLinkForm(v=>({...v,artist:e.target.value}))} placeholder="Artist name"/></label><label>Direct audio URL<input value={musicLinkForm.url} onChange={e=>setMusicLinkForm(v=>({...v,url:e.target.value}))} placeholder="https://…/track.mp3"/></label><p className="muted">Use a direct, playable audio file or stream URL. Spotify links can show track details, but Spotify does not allow unrestricted full-song playback inside third-party apps.</p><button className="primary" onClick={()=>void addMusicLink()}>Save music</button></section></div>}
+      {musicOpen&&<div className="modal-backdrop" onClick={()=>setMusicOpen(false)}><section className="modal-card profile-v2-modal" onClick={e=>e.stopPropagation()}><button className="modal-close" onClick={()=>setMusicOpen(false)}><X/></button><p className="eyebrow">PROFILE MUSIC</p><h2>Add or change music</h2><button className="secondary-action" type="button" onClick={()=>{setMusicOpen(false);musicInput.current?.click()}}><Upload size={16}/> Upload audio from device</button><label>Song title<input value={musicLinkForm.title} onChange={e=>setMusicLinkForm(v=>({...v,title:e.target.value}))} placeholder="Song title"/></label><label>Artist<input value={musicLinkForm.artist} onChange={e=>setMusicLinkForm(v=>({...v,artist:e.target.value}))} placeholder="Artist name"/></label><label>Song link or direct audio URL<input value={musicLinkForm.url} onChange={e=>setMusicLinkForm(v=>({...v,url:e.target.value}))} placeholder="Spotify, YouTube, SoundCloud or .mp3 URL"/></label><p className="muted">Supported links open in an embedded player inside WAYSS. Playback and full-track access depend on the music provider and its account/licensing rules. Direct MP3/M4A links play in the WAYSS player.</p><button className="primary" onClick={()=>void addMusicLink()}>Save music</button></section></div>}
 
       {linkOpen&&<div className="modal-backdrop" onClick={()=>setLinkOpen(false)}><section className="modal-card profile-v2-modal" onClick={e=>e.stopPropagation()}><button className="modal-close" onClick={()=>setLinkOpen(false)}><X/></button><p className="eyebrow">SOCIAL LINKS</p><h2>{editingLinkId?'Edit link':'Add a link'}</h2><label>Platform<select value={linkForm.title} onChange={e=>setLinkForm(v=>({...v,title:e.target.value}))}><option>Instagram</option><option>YouTube</option><option>Spotify</option><option>Website</option></select></label><label>URL<input value={linkForm.url} onChange={e=>setLinkForm(v=>({...v,url:e.target.value}))} placeholder="https://…"/></label><button className="primary" onClick={()=>void addLink()}>{editingLinkId?'Update link':'Save link'}</button></section></div>}
 
