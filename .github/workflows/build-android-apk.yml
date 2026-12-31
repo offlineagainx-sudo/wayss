@@ -89,14 +89,14 @@ jobs:
       - name: Inspect generated native back-navigation integration
         run: |
           echo "=== MainActivity source ==="
-          find android/app/src/main -type f \\( -name 'MainActivity.java' -o -name 'MainActivity.kt' \\) -print -exec sed -n '1,240p' {} \\;
+          find android/app/src/main -type f -name 'MainActivity.*' -print -exec sed -n '1,240p' {} \;
           echo "=== AndroidManifest.xml ==="
           sed -n '1,260p' android/app/src/main/AndroidManifest.xml
           echo "=== Capacitor App plugin registration ==="
           grep -R -n -E 'AppPlugin|com.capacitorjs.plugins.app|BackButton' android/app/src/main android/capacitor.settings.gradle android/app/build.gradle || true
           mkdir -p native-diagnostics
           cp android/app/src/main/AndroidManifest.xml native-diagnostics/
-          find android/app/src/main -type f \\( -name 'MainActivity.java' -o -name 'MainActivity.kt' \\) -exec cp --parents {} native-diagnostics/ \\;
+          find android/app/src/main -type f -name 'MainActivity.*' -exec cp --parents {} native-diagnostics/ \;
           cp android/app/build.gradle native-diagnostics/
           cp android/build.gradle native-diagnostics/
 
