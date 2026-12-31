@@ -8,6 +8,8 @@ on:
       - "capacitor.config.ts"
       - "scripts/patch-android-permissions.mjs"
       - "app/settings/[section]/page.tsx"
+      - "app/layout.tsx"
+      - "components/SmartBackNavigation.tsx"
       - ".github/workflows/build-android-apk.yml"
 
 permissions:
@@ -84,9 +86,31 @@ jobs:
       - name: Sync Android project
         run: npx cap sync android
 
+      - name: Inspect generated native back-navigation integration
+        run: |
+          echo "=== MainActivity source ==="
+          find android/app/src/main -type f \\( -name 'MainActivity.java' -o -name 'MainActivity.kt' \\) -print -exec sed -n '1,240p' {} \\;
+          echo "=== AndroidManifest.xml ==="
+          sed -n '1,260p' android/app/src/main/AndroidManifest.xml
+          echo "=== Capacitor App plugin registration ==="
+          grep -R -n -E 'AppPlugin|com.capacitorjs.plugins.app|BackButton' android/app/src/main android/capacitor.settings.gradle android/app/build.gradle || true
+          mkdir -p native-diagnostics
+          cp android/app/src/main/AndroidManifest.xml native-diagnostics/
+          find android/app/src/main -type f \\( -name 'MainActivity.java' -o -name 'MainActivity.kt' \\) -exec cp --parents {} native-diagnostics/ \\;
+          cp android/app/build.gradle native-diagnostics/
+          cp android/build.gradle native-diagnostics/
+
       - name: Build debug APK
         working-directory: android
         run: ./gradlew assembleDebug --no-daemon
+
+      - name: Upload generated native Android diagnostics
+        uses: actions/upload-artifact@v4.6.2
+        with:
+          name: WAYSS-Android-Native-Diagnostics
+          path: native-diagnostics
+          if-no-files-found: error
+          retention-days: 14
 
       - name: Upload APK
         uses: actions/upload-artifact@v4.6.2
