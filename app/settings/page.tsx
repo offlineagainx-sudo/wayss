@@ -3,9 +3,10 @@ import {useEffect,useMemo,useState} from 'react';
 import {useRouter} from 'next/navigation';
 import {supabase} from '@/lib/supabase';
 import QuickCenter from '@/components/QuickCenter';
-import {ArrowLeft,Search,UserRound,Shield,Bell,SlidersHorizontal,Monitor,MessageCircle,Film,Activity,LifeBuoy,Settings2,ChevronRight,Lock,Bookmark,Compass,Users,Eye,Database} from 'lucide-react';
+import {ArrowLeft,Search,UserRound,Shield,Bell,SlidersHorizontal,Monitor,MessageCircle,Film,Activity,LifeBuoy,Settings2,ChevronRight,Lock,Bookmark,Compass,Users,Eye,Database,Sparkles} from 'lucide-react';
 const db=supabase();
 const groups=[
+ {id:'new-beginnings',title:'New Beginnings 2027',desc:'Set intentions, track milestones and share your fresh start.',icon:Sparkles,keywords:'new year goals intentions milestones progress 2027'},
  {id:'account',title:'Accounts Center',desc:'Personal details, password and account access.',icon:UserRound,keywords:'profile username email phone birthday password security login sessions verification export deactivate'},
  {id:'activity',title:'Your Activity',desc:'Your posts, likes, saved content and account activity.',icon:Activity,keywords:'posts reels comments likes saved archived recently deleted search history time spent'},
  {id:'notifications',title:'Notifications',desc:'Choose which updates WAYSS can send you.',icon:Bell,keywords:'push messages sound followers posts stories quiet pause alerts'},
