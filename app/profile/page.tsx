@@ -208,7 +208,7 @@ export default function ProfilePage() {
   }
 
   async function toggleMusic(){
-    const audio=audioRef.current;if(!audio||!musicUrl){setNotice('Add an audio file to play your profile music.');return;}
+    const audio=audioRef.current;if(!audio||!musicUrl){setNotice('This link cannot play directly in WAYSS. Upload an audio file or add a direct audio URL.');return;}
     if(audio.paused){try{await audio.play();setPlaying(true);}catch{setNotice('This audio file could not be played. Try another file.');}}else{audio.pause();setPlaying(false);}
   }
 
@@ -255,12 +255,11 @@ export default function ProfilePage() {
                 {profile.avatar_url?<img src={profile.avatar_url} alt="Profile"/>:<DefaultAvatar/>}
                 <span className="profile-avatar-camera"><Camera size={13}/></span>
               </div>
-              {(isWayssVerified||isVerified)&&<span className={'profile-v2-verified '+(isWayssVerified?'wayss':'blue')} aria-label={isWayssVerified?'WAYSS verified':'Verified'}>{isWayssVerified?'W✓':'✓'}</span>}
             </div>
           </div>
           <div className="profile-v2-intro">
             <div className="profile-v2-name-row">
-              <div><h1>{profile.display_name||profile.username}</h1><p>@{profile.username}</p></div>
+              <div><h1 className="profile-v2-name">{profile.display_name||profile.username}{(isWayssVerified||isVerified)&&<span className={'profile-v2-name-badge '+(isWayssVerified?'wayss':'blue')} aria-label={isWayssVerified?'WAYSS verified':'Verified'}>{isWayssVerified?'W✓':'✓'}</span>}</h1><p>@{profile.username}</p></div>
               <span className="profile-creator-pill"><Crown size={14}/> Creator</span>
             </div>
             {profile.bio&&<p className="profile-v2-bio">{profile.bio}</p>}
@@ -293,7 +292,7 @@ export default function ProfilePage() {
           </div>
           <div className="profile-music-controls">
             <button disabled={!musicUrl} aria-label="Previous track" title="Previous track"><SkipBack size={18}/></button>
-            <button className="profile-music-play" disabled={!musicUrl} onClick={()=>void toggleMusic()} aria-label={playing?'Pause':'Play'} title={musicUrl?(playing?'Pause':'Play'):'Upload audio or add a direct audio URL to play in WAYSS'}>{playing?<Pause size={20}/>:<Play size={20} fill="currentColor"/>}</button>
+            <button className="profile-music-play" disabled={!music} onClick={()=>void toggleMusic()} aria-label={playing?'Pause':'Play'} title={music?(musicUrl?(playing?'Pause':'Play'):'This source cannot be streamed directly in WAYSS'):'Add profile music'}>{playing?<Pause size={20}/>:<Play size={20} fill="currentColor"/>}</button>
             <button disabled={!musicUrl} aria-label="Next track" title="Next track"><SkipForward size={18}/></button>
             <button onClick={()=>setMusicOpen(true)} aria-label="Music options" title="Music options"><MoreHorizontal size={18}/></button>
           </div>
