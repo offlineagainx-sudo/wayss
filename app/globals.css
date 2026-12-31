@@ -2281,3 +2281,43 @@ html body main.feature-shell:has(> section.profile-content) .profile-audio-wave 
   .wayss-profile-v2 .profile-v2-music{grid-template-columns:54px minmax(0,1fr)!important}
   .wayss-profile-v2 .profile-music-art{width:54px!important;height:54px!important}
 }
+
+
+/* WAYSS profile player — compact native layout on desktop and mobile */
+.wayss-profile-v2 .profile-v2-name{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.wayss-profile-v2 .profile-v2-name-badge{display:inline-grid;place-items:center;flex:0 0 auto;width:25px;height:25px;border:2px solid #08090d;border-radius:50%;font-size:11px;line-height:1;font-weight:900;color:#fff;vertical-align:middle}
+.wayss-profile-v2 .profile-v2-name-badge.wayss{background:linear-gradient(135deg,#ff285d,#a5164c)}
+.wayss-profile-v2 .profile-v2-name-badge.blue{background:#168cff}
+.wayss-profile-v2 .profile-v2-avatar-ring>.profile-v2-verified{display:none!important}
+.wayss-profile-v2 .profile-v2-music{display:grid!important;grid-template-columns:76px minmax(0,1fr) auto!important;align-items:center!important;gap:16px!important;min-height:116px!important;padding:14px 18px!important;border:1px solid #39313d!important;border-radius:26px!important;background:linear-gradient(110deg,#111118,#0b0b11)!important;box-shadow:0 12px 36px #0007,0 0 24px #f3295010!important}
+.wayss-profile-v2 .profile-music-art{width:76px!important;height:76px!important;border-radius:14px!important;flex:none!important}
+.wayss-profile-v2 .profile-music-main{min-width:0!important;display:grid!important;gap:9px!important}
+.wayss-profile-v2 .profile-music-meta b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px!important}
+.wayss-profile-v2 .profile-music-meta span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px!important}
+.wayss-profile-v2 .profile-wave{height:32px!important;gap:3px!important;justify-content:flex-start!important}
+.wayss-profile-v2 .profile-wave i{width:3px!important;max-height:30px!important}
+.wayss-profile-v2 .profile-music-progress{height:2px!important}
+.wayss-profile-v2 .profile-music-controls{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:5px!important;grid-column:auto!important;white-space:nowrap!important}
+.wayss-profile-v2 .profile-music-controls button{width:32px!important;height:36px!important;flex:0 0 auto!important}
+.wayss-profile-v2 .profile-music-controls .profile-music-play{width:48px!important;height:48px!important;border-radius:50%!important}
+.wayss-profile-v2 .profile-music-controls button:disabled{opacity:.32!important}
+.wayss-profile-v2 .profile-music-provider-note{display:none!important}
+@media(max-width:640px){
+  .wayss-profile-v2 .profile-v2-music{grid-template-columns:54px minmax(0,1fr) auto!important;gap:9px!important;min-height:88px!important;padding:10px!important;border-radius:20px!important;margin:14px 0 18px!important}
+  .wayss-profile-v2 .profile-music-art{width:54px!important;height:54px!important;border-radius:11px!important}
+  .wayss-profile-v2 .profile-music-main{gap:6px!important}
+  .wayss-profile-v2 .profile-music-meta b{font-size:12px!important}
+  .wayss-profile-v2 .profile-music-meta span{font-size:10px!important}
+  .wayss-profile-v2 .profile-wave{height:23px!important;gap:2px!important}
+  .wayss-profile-v2 .profile-wave i{width:2px!important;max-height:22px!important}
+  .wayss-profile-v2 .profile-music-controls{grid-column:auto!important;gap:1px!important}
+  .wayss-profile-v2 .profile-music-controls button{width:25px!important;height:32px!important}
+  .wayss-profile-v2 .profile-music-controls .profile-music-play{width:38px!important;height:38px!important}
+  .wayss-profile-v2 .profile-music-controls .profile-music-play svg{width:17px!important;height:17px!important}
+}
+@media(max-width:380px){
+  .wayss-profile-v2 .profile-v2-music{grid-template-columns:48px minmax(0,1fr) auto!important;gap:7px!important;padding:9px!important}
+  .wayss-profile-v2 .profile-music-art{width:48px!important;height:48px!important}
+  .wayss-profile-v2 .profile-music-controls button{width:22px!important}
+  .wayss-profile-v2 .profile-music-controls .profile-music-play{width:34px!important;height:34px!important}
+}
