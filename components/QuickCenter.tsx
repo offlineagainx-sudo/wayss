@@ -30,6 +30,18 @@ export default function QuickCenter(){
   return()=>{window.removeEventListener('touchstart',ts);window.removeEventListener('touchend',te);window.removeEventListener('pointerdown',ps);window.removeEventListener('pointerup',pe)};
  },[clear]);
 
+
+ useEffect(()=>{
+  const onCloseOverlay=(event:Event)=>{
+   const e=event as Event;
+   if(plus){PL(false);e.preventDefault();return;}
+   if(more){MO(false);e.preventDefault();return;}
+   if(expanded&&pref.style==='quick'){EX(false);clear();e.preventDefault();}
+  };
+  window.addEventListener('wayss:close-overlay',onCloseOverlay);
+  return()=>window.removeEventListener('wayss:close-overlay',onCloseOverlay);
+ },[plus,more,expanded,pref.style,clear]);
+
  const haptic=()=>{if(pref.haptics&&typeof navigator!=='undefined'&&'vibrate' in navigator)navigator.vibrate(8);};
  const go=(href:string)=>{haptic();clear();PL(false);MO(false);if(pref.style==='quick')EX(false);else EX(true);router.push(href);};
  const isActive=(href:string)=>href==='/'?path==='/':href==='/profile'?path==='/profile'||path.startsWith('/u/'):path===href||path.startsWith(href+'/');
